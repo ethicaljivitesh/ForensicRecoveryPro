@@ -18,8 +18,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Accept Android SDK licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Install Android SDK packages and accept licenses
+        run: |
+          SDKM=$(find "$ANDROID_HOME" "$ANDROID_SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "Using sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;34.0.0" "platform-tools"
 
       - name: Create signing key
         run: |
@@ -34,7 +38,16 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build release APK
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --console=plain 2>&1 | tee build.log
+
+      - name: Show error summary
+        if: failure()
+        run: |
+          echo "=========== ERROR SUMMARY ==========="
+          grep -nE "error:|e: |What went wrong|Caused by|FAILED|not found|Could not" build.log | head -40 || true
+          echo "====================================="
 
       - name: Collect APK
         run: |
