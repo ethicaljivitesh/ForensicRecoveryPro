@@ -267,6 +267,17 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <CheckBox
+            android:id="@+id/cbAuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:buttonTint="@color/accent"
+            android:checked="true"
+            android:text="Auto-recover everything after the scan and send it to the PC tool (USB / ADB)"
+            android:textColor="@color/text"
+            android:textSize="13sp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStart"
             android:layout_width="match_parent"

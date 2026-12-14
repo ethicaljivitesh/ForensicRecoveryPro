@@ -93,6 +93,7 @@ public class ScanEngine implements Runnable, FileCarver.Cancel {
             if (!seen.add(key)) return;
         }
         repo.add(it);
+        LiveExporter.add(it);
     }
 
     private boolean anyFiles() {
@@ -103,6 +104,7 @@ public class ScanEngine implements Runnable, FileCarver.Cancel {
     @Override
     public void run() {
         repo.begin(deep);
+        LiveExporter.begin(ctx, deep);
         try {
             if (anyFiles()) {
                 tick("Android Trash / MediaStore", "");
@@ -120,7 +122,26 @@ public class ScanEngine implements Runnable, FileCarver.Cancel {
             repo.note("Scan stopped by error: " + t.getClass().getSimpleName());
         }
         repo.finish(scanned);
+        LiveExporter.scanFinished(scanned);
         ls.onDone(cancelled);
+        if (Session.autoRecover && repo.size() > 0) autoRecover();
+        else LiveExporter.state("done");
+    }
+
+    /** Recovers every record + every file with confidence >= 60 (and <= 200 MB) into a Recovery_<time> session folder. */
+    private void autoRecover() {
+        LiveExporter.state("recovering");
+        List<RecoveredItem> sel = new java.util.ArrayList<>();
+        for (RecoveredItem it : repo.snapshot()) {
+            long sz = it.isCarved() ? it.carveLength : it.size;
+            if (it.isRecord() || (it.confidence >= 60 && sz <= 200L * 1024 * 1024)) sel.add(it);
+        }
+        try {
+            Recoverer.recover(ctx, sel, (done, total, name) -> LiveExporter.progress(done, total));
+        } catch (Throwable t) {
+            repo.note("Auto-recover failed: " + t.getClass().getSimpleName());
+        }
+        LiveExporter.state("done");
     }
 
     // ------------------------------------------------------------------ MediaStore trash / pending

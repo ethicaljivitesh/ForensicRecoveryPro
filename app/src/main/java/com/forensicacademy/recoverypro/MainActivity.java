@@ -28,7 +28,7 @@ public class MainActivity extends BaseActivity {
     private View root;
     private TextView tvPerm, tvSecurity, tvFooter;
     private RadioButton rbDeep;
-    private CheckBox cbPhoto, cbVideo, cbAudio, cbDoc, cbOther, cbSms, cbContacts, cbCalls;
+    private CheckBox cbAuto, cbPhoto, cbVideo, cbAudio, cbDoc, cbOther, cbSms, cbContacts, cbCalls;
 
     private final ActivityResultLauncher<Intent> authLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), r -> {
@@ -63,6 +63,7 @@ public class MainActivity extends BaseActivity {
         tvSecurity = findViewById(R.id.tvSecurity);
         tvFooter = findViewById(R.id.tvFooter);
         rbDeep = findViewById(R.id.rbDeep);
+        cbAuto = findViewById(R.id.cbAuto);
         cbPhoto = findViewById(R.id.cbPhoto);
         cbVideo = findViewById(R.id.cbVideo);
         cbAudio = findViewById(R.id.cbAudio);
@@ -154,6 +155,7 @@ public class MainActivity extends BaseActivity {
         if (rbDeep.isChecked() && wantFiles && !PermissionHelper.hasAllFiles(this)) {
             Toast.makeText(this, "Deep scan works best with All-files access", Toast.LENGTH_LONG).show();
         }
+        Session.autoRecover = cbAuto.isChecked();
         Session.deep = rbDeep.isChecked();
         Session.enabled = en;
         startActivity(new Intent(this, ScanActivity.class));
