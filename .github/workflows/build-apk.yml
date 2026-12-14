@@ -21,6 +21,13 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
+      - name: Create signing key
+        run: |
+          keytool -genkeypair -v -keystore app/release.keystore -alias faKey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass FaRelease2026 -keypass FaRelease2026 \
+            -dname "CN=Forensic Academy, OU=Team, O=Forensic Academy, C=IN"
+
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
