@@ -134,7 +134,7 @@ public final class Recoverer {
             out.setLastModified(it.modified);
     }
 
-    private static void exportRecords(File dir, List<RecoveredItem> recs, Result r) throws IOException {
+    private static void exportRecords(File dir, List<RecoveredItem> recs, Result r) throws Exception {
         StringBuilder sms = new StringBuilder("\"Contact / Type\",\"Date\",\"Source\",\"Message\"\n");
         StringBuilder calls = new StringBuilder("\"Name / Number\",\"Date\",\"Source\",\"Details\"\n");
         StringBuilder vcf = new StringBuilder();

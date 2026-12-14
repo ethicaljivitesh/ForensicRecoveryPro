@@ -8,27 +8,20 @@ android {
 
     defaultConfig {
         applicationId 'com.forensicacademy.recoverypro'
-        minSdk 28
-        targetSdk 34
+        minSdk 28            // Android 9
+        targetSdk 34         // runs on Android 9 ... 17 (forward compatible)
         versionCode 1
         versionName '1.0.0'
     }
 
-    signingConfigs {
-        release {
-            storeFile file('release.keystore')
-            storePassword 'FaRelease2026'
-            keyAlias 'faKey'
-            keyPassword 'FaRelease2026'
-        }
-    }
-
     buildTypes {
         release {
-            minifyEnabled true
+            minifyEnabled true          // R8 obfuscation + shrinking (anti-reverse-engineering)
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            // Signed with the auto-generated debug key so the APK is installable
+            // without creating a keystore. Replace with your own keystore for Play Store.
+            signingConfig signingConfigs.debug
             debuggable false
         }
     }
