@@ -1,0 +1,5 @@
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+-repackageclasses 'fa'
+-allowaccessmodification
+-dontwarn com.bumptech.glide.**

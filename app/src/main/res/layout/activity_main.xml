@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:contentDescription="logo"
+                android:src="@drawable/ic_logo_full" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Forensic Recovery Pro"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/team"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSecurity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_pill"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp"
+            android:text="Security: checking…"
+            android:textColor="@color/text"
+            android:textSize="12sp" />
+
+        <!-- Permissions -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1. Permissions"
+                    android:textColor="@color/text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPerm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPerm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Grant permissions" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Mode -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2. Scan mode"
+                    android:textColor="@color/text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
+
+                    <RadioButton
+                        android:id="@+id/rbBasic"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Basic Scan — Android Trash, recycle folders, hidden &amp; temp files, backups (fast)"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbDeep"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/accent"
+                        android:text="Deep Scan — adds signature carving, SQLite free-page carving, disguised/appended data, thumbnail remnants (slow)"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+                </RadioGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Targets -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3. What to recover"
+                    android:textColor="@color/text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:columnCount="2">
+
+                    <CheckBox
+                        android:id="@+id/cbPhoto"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Photos / Gallery"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbVideo"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Videos"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbAudio"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Audio"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbDoc"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Documents"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbOther"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Other files"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbSms"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="SMS"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbContacts"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Contacts"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbCalls"
+                        android:layout_width="0dp"
+                        android:layout_columnWeight="1"
+                        android:buttonTint="@color/accent"
+                        android:checked="true"
+                        android:text="Call logs"
+                        android:textColor="@color/text"
+                        android:textSize="13sp" />
+                </GridLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="16dp"
+            android:text="START SCAN"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReport"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Open encrypted report (.fae)"
+            android:textColor="@color/accent" />
+
+        <TextView
+            android:id="@+id/tvFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
